@@ -137,7 +137,7 @@ func TestSeries(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out, "2 series match") {
+	if !strings.Contains(out, "3 series match") || strings.Count(out, " active") != 2 || !strings.Contains(out, `instance="retired:9100", job="node"} stale`) {
 		t.Fatalf("unexpected series output:\n%s", out)
 	}
 }

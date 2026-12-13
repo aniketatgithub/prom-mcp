@@ -13,6 +13,14 @@ import (
 var simpleSelector = regexp.MustCompile(`^([a-zA-Z_:][a-zA-Z0-9_:]*)(\{[^{}]*\})?$`)
 
 func (c *Client) metricHint(ctx context.Context, expr string) string {
+	return c.lookupMetric(ctx, expr, false)
+}
+
+func (c *Client) emptyInstant(ctx context.Context, expr string) string {
+	return c.lookupMetric(ctx, expr, true)
+}
+
+func (c *Client) lookupMetric(ctx context.Context, expr string, instant bool) string {
 	match := simpleSelector.FindStringSubmatch(strings.TrimSpace(expr))
 	if match == nil || len(match[1]) > 256 {
 		return ""
@@ -22,7 +30,7 @@ func (c *Client) metricHint(ctx context.Context, expr string) string {
 	defer cancel()
 	data, _, err := c.getOnce(ctx, "/api/v1/label/__name__/values", nil)
 	var names []string
-	if err != nil || json.Unmarshal(data, &names) != nil {
+	if err != nil || json.Unmarshal(data, &names) != nil || names == nil {
 		return ""
 	}
 	type candidate struct {
@@ -32,6 +40,9 @@ func (c *Client) metricHint(ctx context.Context, expr string) string {
 	var best []candidate
 	for _, other := range names {
 		if name == other {
+			if instant {
+				return c.lastSeen(ctx, strings.TrimSpace(expr))
+			}
 			return ""
 		}
 		if ctx.Err() != nil {
@@ -52,14 +63,18 @@ func (c *Client) metricHint(ctx context.Context, expr string) string {
 		best[i] = candidate{other, d}
 		best = best[:min(len(best), 3)]
 	}
+	prefix := ""
+	if instant {
+		prefix = "Metric absent from the name index.\n"
+	}
 	if len(best) == 0 {
-		return ""
+		return prefix
 	}
 	var suggestions []string
 	for _, item := range best {
 		suggestions = append(suggestions, item.name)
 	}
-	return "Did you mean: " + strings.Join(suggestions, ", ") + "?\n"
+	return prefix + "Did you mean: " + strings.Join(suggestions, ", ") + "?\n"
 }
 
 // editDistance computes Levenshtein distance, returning 4 for distances above 3.

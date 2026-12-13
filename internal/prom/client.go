@@ -130,7 +130,7 @@ func (c *Client) Query(ctx context.Context, expr string) (string, error) {
 	var b strings.Builder
 	fmt.Fprintf(&b, "query: %s\nresultType: %s, %d series\n", expr, payload.ResultType, len(payload.Result))
 	if len(payload.Result) == 0 {
-		b.WriteString(c.metricHint(ctx, expr))
+		b.WriteString(c.emptyInstant(ctx, expr))
 	}
 	for _, s := range payload.Result {
 		fmt.Fprintf(&b, "%s => %v\n", formatLabels(s.Metric), s.Value[1])
@@ -328,13 +328,25 @@ func (c *Client) Series(ctx context.Context, match string) (string, error) {
 	if len(series) == 0 {
 		b.WriteString(c.metricHint(ctx, match))
 	}
+	var active map[string]bool
+	if len(series) > 0 {
+		active = c.activeSeries(ctx, match)
+	}
 	const cap = 100
 	for i, s := range series {
 		if i >= cap {
 			fmt.Fprintf(&b, "... and %d more (refine the matcher)\n", len(series)-cap)
 			break
 		}
-		fmt.Fprintf(&b, "%s\n", formatLabels(s))
+		key := formatLabels(s)
+		state := "freshness unknown"
+		if active != nil {
+			state = "stale (absent from instant query)"
+			if active[key] {
+				state = "active"
+			}
+		}
+		fmt.Fprintf(&b, "%s %s\n", key, state)
 	}
 	return b.String(), nil
 }
