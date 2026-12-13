@@ -129,6 +129,9 @@ func (c *Client) Query(ctx context.Context, expr string) (string, error) {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "query: %s\nresultType: %s, %d series\n", expr, payload.ResultType, len(payload.Result))
+	if len(payload.Result) == 0 {
+		b.WriteString(c.metricHint(ctx, expr))
+	}
 	for _, s := range payload.Result {
 		fmt.Fprintf(&b, "%s => %v\n", formatLabels(s.Metric), s.Value[1])
 	}
@@ -263,6 +266,9 @@ func (c *Client) QueryRange(ctx context.Context, expr string, minutes int, step 
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "range query: %s (last %dm, step %s)\n%d series\n", expr, minutes, step, len(payload.Result))
+	if len(payload.Result) == 0 {
+		b.WriteString(c.metricHint(ctx, expr))
+	}
 	for _, s := range payload.Result {
 		var first, last any
 		var min, max float64
@@ -319,6 +325,9 @@ func (c *Client) Series(ctx context.Context, match string) (string, error) {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "%d series match %s\n", len(series), match)
+	if len(series) == 0 {
+		b.WriteString(c.metricHint(ctx, match))
+	}
 	const cap = 100
 	for i, s := range series {
 		if i >= cap {
