@@ -194,6 +194,14 @@ Yes: set `PROM_URL` and `PROM_TOKEN` (or a JSON config file). See Configuration.
 **Which Prometheus versions are supported?**
 Any server exposing the standard HTTP API (`/api/v1/query`, `query_range`, `alerts`, `rules`, `series`, `label/<name>/values`).
 
+## Pairs with oncall-skills
+
+[oncall-skills](https://github.com/aniketatgithub/oncall-skills) is a pack of production-engineering skills for AI coding agents — alert triage, deploy correlation, rollback calls, error budgets — each with a deterministic executable check. Its Prometheus-facing skills use prom-mcp as the query backend: the skill decides what to check, prom-mcp fetches the signal and explains the firing alert.
+
+```bash
+npx skills add aniketatgithub/oncall-skills --skill alert-triage -a claude-code
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
