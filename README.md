@@ -208,6 +208,7 @@ npx skills add aniketatgithub/oncall-skills --skill alert-triage -a claude-code
 - [shardeval](https://github.com/aniketatgithub/shardeval) — measure how much multi-turn sharding degrades your LLM evals.
 - [camelguard](https://github.com/aniketatgithub/camelguard) — capability-based prompt-injection defense for MCP agents.
 - [compactionguard](https://github.com/aniketatgithub/compactionguard) — stop context compaction from silently dropping constraints.
+- [conformal-gate](https://github.com/aniketatgithub/conformal-gate) — split-conformal emit/abstain gate for LLM judges, with a stated marginal error bound
 
 ## License
 
