@@ -202,6 +202,13 @@ Any server exposing the standard HTTP API (`/api/v1/query`, `query_range`, `aler
 npx skills add aniketatgithub/oncall-skills --skill alert-triage -a claude-code
 ```
 
+## Related
+
+- [oncall-skills](https://github.com/aniketatgithub/oncall-skills) — SRE skills for AI coding agents, with deterministic change-safety checks.
+- [shardeval](https://github.com/aniketatgithub/shardeval) — measure how much multi-turn sharding degrades your LLM evals.
+- [camelguard](https://github.com/aniketatgithub/camelguard) — capability-based prompt-injection defense for MCP agents.
+- [compactionguard](https://github.com/aniketatgithub/compactionguard) — stop context compaction from silently dropping constraints.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

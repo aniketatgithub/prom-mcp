@@ -1,0 +1,7 @@
+.git
+docs
+distribution
+examples
+testdata
+mcpb
+*.md
