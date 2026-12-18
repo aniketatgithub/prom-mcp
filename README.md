@@ -1,3 +1,5 @@
+> **Archived 2026-12-17.** This project is no longer maintained. Focus has moved to [txguard](https://github.com/aniketatgithub/txguard) (transactional containment for AI agents) and [oncall-skills](https://github.com/aniketatgithub/oncall-skills). The code remains available read-only under its license.
+
 # prom-mcp — Prometheus MCP Server for AI Agents (Claude Code, Cursor)
 
 [![CI](https://github.com/aniketatgithub/prom-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/aniketatgithub/prom-mcp/actions/workflows/ci.yml)
